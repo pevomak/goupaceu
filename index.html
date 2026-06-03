@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="meta-title">Goupack s.r.o. | Evropská logistika a doprava nad 3,5t</title>
+    
+    <!-- SEO Optimization -->
+    <meta id="meta-desc" name="description" content="Licencovaný dopravce pro mezinárodní a vnitrostátní přepravu nad 3,5t. Spedice, expresní přepravy, ADR a správa vytížení napříč celou EU.">
+    <meta name="keywords" content="kamionová doprava, logistika, spedice, Goupack, přeprava nad 3.5t, ADR, mezinárodní doprava, vnitrostátní přeprava, FTL, LTL">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Goupack s.r.o.">
+    <link rel="canonical" href="https://goupack.eu/">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" id="og-title" content="Goupack s.r.o. | Evropská logistika a doprava nad 3,5t">
+    <meta property="og:description" id="og-desc" content="Licencovaný dopravce pro mezinárodní a vnitrostátní přepravu nad 3,5t. Spedice, expresní přepravy, ADR a správa vytížení napříč celou EU.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://goupack.eu/">
+    <meta property="og:site_name" content="Goupack.eu">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- JSON-LD Structured Data for Search Engines -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LogisticsService",
+      "name": "Goupack s.r.o.",
+      "legalName": "Goupack s.r.o.",
+      "url": "https://goupack.eu/",
+      "description": "Licencovaný dopravce pro mezinárodní a vnitrostátní přepravu nad 3,5t. Spedice, expresní přepravy, ADR a správa vytížení napříč celou EU.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Mladých Běchovic 2",
+        "addressLocality": "Praha",
+        "postalCode": "190 11",
+        "addressCountry": "CZ"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+420 704 727 877",
+        "email": "cargo@goupack.eu",
+        "contactType": "customer support",
+        "availableLanguage": ["Czech", "English", "German", "French"]
+      },
+      "taxID": "CZ23025379",
+      "identifier": "23025379"
+    }
+    </script>
+    
+    <!-- Tailwind CSS, Lucide Icons, and ThreeJS/Vanta Globe -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#11457E',
+                            red: '#D90416',
+                            darkBg: '#0f172a',
+                            lightBg: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(17, 69, 126, 0.1);
+        }
+
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        .reg-link {
+            transition: all 0.2s ease-in-out;
+        }
+        .reg-link:hover {
+            color: #D90416;
+            transform: translateX(3px);
+        }
+
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.02); }
+        }
+        .pulse-accent {
+            animation: pulse-subtle 3s infinite ease-in-out;
+        }
+
+        .news-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .news-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .news-scroll::-webkit-scrollbar-thumb {
+            background: rgba(17, 69, 126, 0.2);
+            border-radius: 99px;
+        }
+        .dark .news-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-500 overflow-x-hidden selection:bg-brand-red selection:text-white">
+
+    <div id="vanta-bg" class="fixed inset-0 z-[-1] pointer-events-none transition-opacity duration-1000"></div>
+
+    <header class="absolute md:fixed w-full z-50 px-4 py-4 md:px-8">
+        <nav class="max-w-7xl mx-auto flex justify-between items-center glass-panel rounded-2xl px-6 py-4 transition-all duration-300">
+            <a href="/" class="flex items-center gap-3 group focus:outline-none" aria-label="Goupack Homepage">
+                <div class="w-11 h-11 bg-brand-blue rounded-xl flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-brand-blue/30 group-hover:bg-brand-red transition-all duration-300">
+                    G
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-extrabold text-2xl tracking-tighter uppercase text-slate-900 dark:text-white">Goupack<span class="text-brand-red">.eu</span></span>
+                    <span class="text-[9px] font-bold opacity-60 uppercase tracking-widest mt-0.5">Goupack s.r.o.</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-3">
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-brand-red dark:hover:border-brand-red transition-all shadow-sm" aria-label="Toggle Theme">
+                    <i data-lucide="sun" id="theme-icon-sun" class="w-4.5 h-4.5 hidden dark:block"></i>
+                    <i data-lucide="moon" id="theme-icon-moon" class="w-4.5 h-4.5 block dark:hidden"></i>
+                </button>
+
+                <div class="relative">
+                    <button id="lang-btn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold hover:border-brand-red dark:hover:border-brand-red transition-all shadow-sm text-slate-900 dark:text-white focus:outline-none" aria-haspopup="true" aria-expanded="false">
+                        <i data-lucide="languages" class="w-4.5 h-4.5 text-brand-blue dark:text-blue-400"></i>
+                        <span id="current-lang-lbl">Česky</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 opacity-50"></i>
+                    </button>
+                    <div id="lang-menu" class="hidden absolute right-0 mt-2 w-48 rounded-xl glass-panel border border-slate-200 dark:border-slate-800 py-2 shadow-xl z-50">
+                        <button onclick="Engine.setLanguage('cs')" class="w-full text-left px-4 py-2 text-sm font-medium hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors flex items-center justify-between">
+                            <span>Česky (CS)</span><span class="text-xs opacity-50 font-mono">LANG1</span>
+                        </button>
+                        <button onclick="Engine.setLanguage('en')" class="w-full text-left px-4 py-2 text-sm font-medium hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors flex items-center justify-between">
+                            <span>English (EN)</span><span class="text-xs opacity-50 font-mono">LANG2</span>
+                        </button>
+                        <button onclick="Engine.setLanguage('de')" class="w-full text-left px-4 py-2 text-sm font-medium hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors flex items-center justify-between">
+                            <span>Deutsch (DE)</span><span class="text-xs opacity-50 font-mono">LANG3</span>
+                        </button>
+                        <button onclick="Engine.setLanguage('fr')" class="w-full text-left px-4 py-2 text-sm font-medium hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors flex items-center justify-between">
+                            <span>Français (FR)</span><span class="text-xs opacity-50 font-mono">LANG4</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-mount" class="relative pt-32 pb-24 px-4 md:px-8 max-w-7xl mx-auto space-y-24 ui-transition opacity-0"></main>
+
+    <footer class="glass-panel border-t-0 border-b-0 px-6 py-12 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <div class="font-extrabold text-xl tracking-tighter uppercase mb-1 text-slate-900 dark:text-white">Goupack<span class="text-brand-red">.eu</span></div>
+                <p class="text-xs opacity-50 uppercase tracking-[0.2em]">© 2026 Goupack s.r.o. | Mladých Běchovic 2, Praha</p>
+            </div>
+            <div class="text-center md:text-right">
+                <p id="footer-licence" class="text-xs font-black uppercase tracking-widest text-brand-blue dark:text-blue-400">Licencovaný evropský dopravce</p>
+                <p id="footer-reg" class="text-[10px] opacity-50 mt-1">IČO: 23025379 / DIČ: CZ23025379 / EORI: GB047686870000</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Template: HERO SECTION -->
+    <template id="tpl-hero">
+        <section class="grid lg:grid-cols-12 gap-12 items-center py-8">
+            <div class="lg:col-span-7 space-y-8">
+                <div class="inline-flex items-center gap-2.5 px-4.5 py-2 rounded-full bg-brand-red/10 border border-brand-red/20 text-brand-red text-xs font-extrabold uppercase tracking-widest shadow-sm pulse-accent">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <span>{{BADGE}}</span>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-black leading-[1.05] tracking-tight text-slate-900 dark:text-white uppercase">
+                    {{H1}}
+                </h1>
+                <p class="text-lg md:text-xl text-slate-700 dark:text-slate-300 max-w-2xl leading-relaxed border-l-4 border-brand-blue pl-6">
+                    {{P}}
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <div class="flex items-center gap-4 px-6 py-4 glass-panel rounded-xl">
+                        <div class="bg-brand-red p-2.5 rounded-lg text-white shadow-md shadow-brand-red/20">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-[10px] uppercase font-bold opacity-50">{{CENTRAL_BOOKING}}</span>
+                            <a href="mailto:cargo@goupack.eu" class="font-mono font-bold text-lg text-slate-900 dark:text-white hover:text-brand-red transition-colors">cargo@goupack.eu</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 px-6 py-4 glass-panel rounded-xl">
+                        <div class="bg-brand-blue p-2.5 rounded-lg text-white shadow-md shadow-brand-blue/20">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-[10px] uppercase font-bold opacity-50">{{DISPATCH_247}}</span>
+                            <a href="tel:+420704727877" class="font-mono font-bold text-lg text-slate-900 dark:text-white hover:text-brand-blue transition-colors">+420 704 727 877</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between h-40 hover:scale-105 transition-all">
+                    <i data-lucide="map" class="w-8 h-8 text-brand-red"></i>
+                    <div>
+                        <div class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">100%</div>
+                        <div class="text-xs font-semibold opacity-60">{{EU_COVERAGE}}</div>
+                    </div>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between h-40 hover:scale-105 transition-all">
+                    <i data-lucide="award" class="w-8 h-8 text-brand-blue dark:text-blue-400"></i>
+                    <div>
+                        <div class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">EURO 6</div>
+                        <div class="text-xs font-semibold opacity-60">{{GREEN_FLEET}}</div>
+                    </div>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between h-40 hover:scale-105 transition-all">
+                    <i data-lucide="shield-alert" class="w-8 h-8 text-green-500"></i>
+                    <div>
+                        <div class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">ADR</div>
+                        <div class="text-xs font-semibold opacity-60">{{ADR}}</div>
+                    </div>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between h-40 hover:scale-105 transition-all">
+                    <i data-lucide="clock" class="w-8 h-8 text-yellow-500"></i>
+                    <div>
+                        <div class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">JIT/JIS</div>
+                        <div class="text-xs font-semibold opacity-60">{{JIT_JIS}}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- Template: SERVICES GRID -->
+    <template id="tpl-services">
+        <section class="space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-sm font-black uppercase tracking-[0.3em] text-brand-red">{{SERVICES_TITLE}}</h2>
+                <div class="h-1 w-16 bg-brand-blue mx-auto rounded-full"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="services-grid"></div>
+        </section>
+    </template>
+
+    <!-- Template: PARTNERS DISPLAY -->
+    <template id="tpl-partners">
+        <section class="glass-panel rounded-[2rem] p-8 md:p-12 relative overflow-hidden border-l-8 border-brand-blue">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="md:w-1/3 space-y-2 text-center md:text-left">
+                    <label class="text-[10px] uppercase font-black tracking-widest text-brand-red">{{LBL_PARTNERS}}</label>
+                    <h3 class="text-2xl font-black uppercase tracking-tight text-slate-900 dark:text-white">{{NETWORK_TITLE}}</h3>
+                </div>
+                <div class="md:w-2/3 flex flex-wrap justify-center md:justify-end gap-3" id="partners-list-mount"></div>
+            </div>
+        </section>
+    </template>
+
+    <!-- Template: REGISTRY INTELLIGENCE PANEL & LIVE NEWS -->
+    <template id="tpl-registry">
+        <section class="glass-panel rounded-[2rem] p-8 md:p-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-12 opacity-[0.015] dark:opacity-[0.025] pointer-events-none">
+                <i data-lucide="building" class="w-72 h-72 text-brand-blue"></i>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-12 relative z-10">
+                <div class="lg:col-span-2 space-y-10">
+                    <h2 class="text-3xl font-black uppercase tracking-tighter border-b-2 border-slate-200 dark:border-slate-800 pb-4 text-slate-900 dark:text-white">
+                        {{REGISTRY_TITLE}}
+                    </h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-10">
+                        <div class="space-y-6">
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase font-black tracking-widest text-brand-red">{{LBL_LEGAL}}</label>
+                                <div class="text-lg font-bold text-slate-900 dark:text-white">{{LEGAL_NAME}}</div>
+                                <div class="flex flex-wrap gap-2 mt-2">
+                                    <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-[10px] font-mono font-bold text-slate-700 dark:text-slate-300">ICO: {{ICO}}</span>
+                                    <span class="px-2.5 py-1 bg-brand-blue text-white rounded text-[10px] font-mono font-bold">VAT: {{VAT}}</span>
+                                    <span class="px-2.5 py-1 bg-slate-800 text-white dark:bg-slate-700 border border-slate-700 dark:border-slate-600 rounded text-[10px] font-mono font-bold">EORI: {{EORI}}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase font-black tracking-widest text-brand-red">{{REG_ADDRESS}}</label>
+                                <address class="text-sm font-semibold text-slate-800 dark:text-slate-200 leading-relaxed not-italic">{{ADDRESS}}</address>
+                                <div class="text-[10px] opacity-60 italic mt-1">{{COURT}}</div>
+                            </div>
+
+                            <div class="space-y-3 pt-2">
+                                <label class="text-[10px] uppercase font-black tracking-widest text-brand-red">{{OFFICIAL_VERIF}}</label>
+                                <div class="flex flex-col gap-2.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                                    <a href="https://ares.gov.cz/ekonomicke-subjekty/res/23025379" target="_blank" rel="noopener noreferrer" class="reg-link flex items-center gap-2">
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-brand-blue dark:text-blue-400"></i> {{ARES_CHECK}}
+                                    </a>
+                                    <a href="https://or.justice.cz/ias/ui/rejstrik-$firma?ico=23025379" target="_blank" rel="noopener noreferrer" class="reg-link flex items-center gap-2">
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-brand-blue dark:text-blue-400"></i> {{JUSTICE_CHECK}}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase font-black tracking-widest text-brand-red">{{BANK_DETAILS}}</label>
+                                <div class="text-sm font-bold text-slate-900 dark:text-white">ČSOB (Československá obchodní banka)</div>
+                                <div class="text-[11px] font-mono opacity-90 bg-slate-100 dark:bg-slate-800 p-2.5 rounded border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 break-all select-all">
+                                    IBAN: <span class="font-bold text-brand-blue dark:text-blue-400">CZ88 0300 0000 0003 7119 5679</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase font-black tracking-widest text-brand-red">{{DIGITAL_CONTACTS}}</label>
+                                <a href="mailto:cargo@goupack.eu" class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 hover:text-brand-red transition-colors">
+                                    <i data-lucide="mail" class="w-4 h-4 text-brand-red"></i> cargo@goupack.eu
+                                </a>
+                                <a href="tel:+420704727877" class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 hover:text-brand-blue transition-colors">
+                                    <i data-lucide="phone" class="w-4 h-4 text-brand-blue"></i> +420 704 727 877
+                                </a>
+                                <div class="text-[10px] opacity-60 mt-1 italic">{{DISPATCH_NOTE}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-1 flex flex-col border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 pt-10 lg:pt-0 lg:pl-10 h-full">
+                    <h3 class="text-sm font-black uppercase tracking-widest text-brand-red mb-6 flex items-center gap-2">
+                        <i data-lucide="rss" class="w-4.5 h-4.5"></i>
+                        {{LBL_NEWS}}
+                    </h3>
+                    <div id="news-container" class="flex flex-col gap-4 flex-grow max-h-[360px] overflow-y-auto pr-1 news-scroll"></div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- LOCALIZATION DATA RESOURCE WITH EXTRACTED DICTIONARY -->
+    <script type="application/ld+json" id="semantic-graph">
+    {
+      "ORG": {
+        "NAME": "Goupack",
+        "LEGAL": "Goupack s.r.o.",
+        "ICO": "23025379",
+        "VAT": "CZ23025379",
+        "EORI": "GB047686870000",
+        "EMAIL": "cargo@goupack.eu",
+        "PHONE": "+420 704 727 877",
+        "ADDRESS": "Mladých Běchovic 2, Běchovice, 190 11 Praha",
+        "PARTNERS": ["Dachser", "DB Schenker", "LKW Walter", "PPL / DHL", "TIMOCOM"]
+      },
+      "LANGUAGES": {
+        "cs": {
+          "LABEL": "Česky",
+          "BADGE": "Licencovaná kamionová přeprava nad 3,5t",
+          "SEO": {
+            "TITLE": "Goupack s.r.o. | Evropská logistika a doprava nad 3,5t",
+            "DESC": "Licencovaný dopravce pro mezinárodní a vnitrostátní přepravu nad 3,5t. Spedice, expresní přepravy, ADR a správa vytížení napříč celou EU."
+          },
+          "HERO": {
+            "H1": "Komplexní logistika & mezinárodní přeprava",
+            "P": "Zajišťujeme spolehlivou mezinárodní kamionovou dopravu s maximálním důrazem na přesnost, bezpečnost nákladu a efektivitu dispečinku po celé Evropě.",
+            "CENTRAL_BOOKING": "Centrální dispečink",
+            "DISPATCH_247": "Nonstop podpora",
+            "EU_COVERAGE": "Pokrytí celé EU",
+            "GREEN_FLEET": "Ekologická flotila",
+            "ADR": "Certifikace ADR",
+            "JIT_JIS": "Doručení Just-In-Time"
+          },
+          "SERVICES_TITLE": "Logistické a spediční služby",
+          "SERVICES": [
+            {
+              "TITLE": "Mezinárodní doprava",
+              "DESC": "Plně licencované FTL a LTL kamionové přepravy (nad 3.5t) napříč celou Evropskou unií s včasným doručením.",
+              "ICON": "globe"
+            },
+            {
+              "TITLE": "Vnitrostátní přeprava",
+              "DESC": "Rychlá a spolehlivá distribuce zboží v rámci České republiky a Slovenska od palet po celovozové kapacity.",
+              "ICON": "map-pin"
+            },
+            {
+              "TITLE": "Expresní přepravy (JIT/JIS)",
+              "DESC": "Časově kritické dodávky ideální pro automobilový průmysl a výrobní závody, kde hraje roli každá minuta.",
+              "ICON": "clock"
+            },
+            {
+              "TITLE": "UK tranzit / Nábor řidičů",
+              "DESC": "Přijmeme zkušené řidiče sk. C+E se skvělou praxí v UK tranzitu včetně celních procesů a specifik UK.",
+              "ICON": "user-check"
+            }
+          ],
+          "UI": {
+            "REGISTRY_TITLE": "Firemní a identifikační údaje",
+            "LBL_LEGAL": "Právní identifikace subjektu",
+            "LBL_PARTNERS": "Smluvní logističtí partneři",
+            "LBL_NEWS": "Statistiky dopravy (Eurostat)",
+            "NETWORK_TITLE": "Smluvní spediční síť",
+            "REG_ADDRESS": "Sídlo společnosti",
+            "OFFICIAL_VERIF": "Ověření ve veřejných rejstřících",
+            "ARES_CHECK": "Výpis z registru ARES",
+            "JUSTICE_CHECK": "Veřejný rejstřík (Justice.cz)",
+            "BANK_DETAILS": "Fakturační a bankovní údaje",
+            "DIGITAL_CONTACTS": "Digitální kontakty",
+            "DISPATCH_NOTE": "Dispečink zákaznického servisu funguje 24/7.",
+            "COURT": "Spisová značka: Městský soud v Praze, oddíl C, vložka 418490",
+            "NEWS_EMPTY": "Nebyly nalezeny žádné relevantní zprávy.",
+            "NEWS_OFFLINE": "Zdroj zpráv je dočasně nedostupný.",
+            "FOOTER_LICENCE": "Licencovaný evropský dopravce",
+            "FOOTER_REG": "IČO: 23025379 / DIČ: CZ23025379 / EORI: GB047686870000"
+          }
+        },
+        "en": {
+          "LABEL": "English",
+          "BADGE": "Licensed Cargo Carrier above 3.5t (EU Range)",
+          "SEO": {
+            "TITLE": "Goupack s.r.o. | European Logistics & Transport over 3.5t",
+            "DESC": "Licensed carrier for international and domestic transport over 3.5t. Freight forwarding, express deliveries, ADR, and utility management across the EU."
+          },
+          "HERO": {
+            "H1": "Comprehensive European Logistics & Freight",
+            "P": "We provide premium European-wide road haulage solutions focusing on speed, load security, and automated dispatcher-driven utility optimization.",
+            "CENTRAL_BOOKING": "Central Booking",
+            "DISPATCH_247": "24/7 Dispatch",
+            "EU_COVERAGE": "100% EU Coverage",
+            "GREEN_FLEET": "Green Fleet Standards",
+            "ADR": "Certified Dangerous Goods",
+            "JIT_JIS": "Just-In-Time Delivery"
+          },
+          "SERVICES_TITLE": "Freight Forwarding & Dispatch Services",
+          "SERVICES": [
+            {
+              "TITLE": "International Haulage",
+              "DESC": "Fully licensed FTL and LTL road transport (over 3.5t) across all EU countries with guaranteed transit schedules.",
+              "ICON": "globe"
+            },
+            {
+              "TITLE": "Domestic Transport",
+              "DESC": "Rapid and secure distribution within Czech Republic and Slovakia. Handling small pallets up to full cargo weights.",
+              "ICON": "map-pin"
+            },
+            {
+              "TITLE": "Express Cargo (JIT/JIS)",
+              "DESC": "Time-sensitive delivery schemes (Just-In-Time) customized for advanced automotive assembly and plants.",
+              "ICON": "clock"
+            },
+            {
+              "TITLE": "UK Transit / Driver Careers",
+              "DESC": "We are hiring C+E drivers with specific experience in UK border transit, customs clearances and UK-bound transport.",
+              "ICON": "user-check"
+            }
+          ],
+          "UI": {
+            "REGISTRY_TITLE": "Identity & Company Registry Data",
+            "LBL_LEGAL": "Entity Legal Identification",
+            "LBL_PARTNERS": "Strategic Logistical Partners",
+            "LBL_NEWS": "Transport Statistics (Eurostat)",
+            "NETWORK_TITLE": "Contractual Forwarding Network",
+            "REG_ADDRESS": "Registered Address",
+            "OFFICIAL_VERIF": "Official Registries Verification",
+            "ARES_CHECK": "ARES Register Check",
+            "JUSTICE_CHECK": "Public Register (Justice.cz)",
+            "BANK_DETAILS": "Settlement & Bank Details",
+            "DIGITAL_CONTACTS": "Digital Contacts",
+            "DISPATCH_NOTE": "Customer dispatch service holds 24/7 coverage.",
+            "COURT": "File number: Municipal Court in Prague, Section C, Insert 418490",
+            "NEWS_EMPTY": "No localized logistics updates found.",
+            "NEWS_OFFLINE": "News feed is temporarily offline.",
+            "FOOTER_LICENCE": "Licensed European Logistics Carrier",
+            "FOOTER_REG": "Reg ID: 23025379 / VAT: CZ23025379 / EORI: GB047686870000"
+          }
+        },
+        "de": {
+          "LABEL": "Deutsch",
+          "BADGE": "Zugelassener Frachtführer über 3,5 t (EU-weit)",
+          "SEO": {
+            "TITLE": "Goupack s.r.o. | Europäische Logistik & Transport über 3,5t",
+            "DESC": "Zugelassener Transporteur für internationale und nationale Transporte über 3,5t. Spedition, Expresslieferungen, ADR und Flottenauslastung in der EU."
+          },
+          "HERO": {
+            "H1": "Umfassende Europäische Logistik & Fracht",
+            "P": "Wir bieten zuverlässige Lkw-Transportdienstleistungen mit höchstem Fokus auf Präzision, Ladungssicherheit und optimale Nutzung der Flotte in ganz Europa.",
+            "CENTRAL_BOOKING": "Zentrale Buchung",
+            "DISPATCH_247": "24/7 Disposition",
+            "EU_COVERAGE": "100% EU-Abdeckung",
+            "GREEN_FLEET": "Grüne Flottenstandards",
+            "ADR": "Gefahrguttransporte (ADR)",
+            "JIT_JIS": "Just-In-Time Lieferung"
+          },
+          "SERVICES_TITLE": "Logistikdienstleistungen & Spedition",
+          "SERVICES": [
+            {
+              "TITLE": "Internationaler Transport",
+              "DESC": "Voll lizensierte FTL- und LTL-Transporte (über 3,5 t) in der gesamten Europäischen Union mit pünktlicher Lieferung.",
+              "ICON": "globe"
+            },
+            {
+              "TITLE": "Nationaler Transport",
+              "DESC": "Schnelle Warenverteilung in der Tschechischen Republik und der Slowakei, von einzelnen Paletten bis zur Komplettladung.",
+              "ICON": "map-pin"
+            },
+            {
+              "TITLE": "Express-Lieferungen (JIT/JIS)",
+              "DESC": "Zeitkritische Lieferungen (Just-in-Time), ideal für die Automobilbranche, bei denen jede Sekunde zählt.",
+              "ICON": "clock"
+            },
+            {
+              "TITLE": "UK-Transit / Fahrer-Karriere",
+              "DESC": "Wir suchen Kraftfahrer der Klasse C+E mit nachweisbarer Erfahrung im UK-Transit und der Zollabwicklung.",
+              "ICON": "user-check"
+            }
+          ],
+          "UI": {
+            "REGISTRY_TITLE": "Identitäts- und Handelsregisterdaten",
+            "LBL_LEGAL": "Rechtliche Identifikation des Trägers",
+            "LBL_PARTNERS": "Strategische Logistikpartner",
+            "LBL_NEWS": "Verkehrsstatistik (Eurostat)",
+            "NETWORK_TITLE": "Vertragliches Speditionsnetzwerk",
+            "REG_ADDRESS": "Eingetragene Adresse",
+            "OFFICIAL_VERIF": "Überprüfung in öffentlichen Registern",
+            "ARES_CHECK": "ARES-Registerprüfung",
+            "JUSTICE_CHECK": "Handelsregister (Justice.cz)",
+            "BANK_DETAILS": "Abrechnungs- & Bankdaten",
+            "DIGITAL_CONTACTS": "Digitale Kontakte",
+            "DISPATCH_NOTE": "Unser Kundenservice steht Ihnen 24/7 zur Verfügung.",
+            "COURT": "Aktenzeichen: Stadtgericht Prag, Abteilung C, Einlage 418490",
+            "NEWS_EMPTY": "Keine lokalisierten Logistik-Updates gefunden.",
+            "NEWS_OFFLINE": "Der Newsfeed ist vorübergehend offline.",
+            "FOOTER_LICENCE": "Lizenzierter europäischer Frachtführer",
+            "FOOTER_REG": "Reg-Nr: 23025379 / USt-IdNr: CZ23025379 / EORI: GB047686870000"
+          }
+        },
+        "fr": {
+          "LABEL": "Français",
+          "BADGE": "Transporteur agréé de plus de 3,5 t (UE)",
+          "SEO": {
+            "TITLE": "Goupack s.r.o. | Logistique Européenne & Transport plus de 3,5t",
+            "DESC": "Transporteur agréé pour le transport international et national de plus de 3,5t. Commissionnaire, livraisons express, ADR et gestion de flotte dans l'UE."
+          },
+          "HERO": {
+            "H1": "Logistique Européenne Complète & Fret",
+            "P": "Nous fournissons des services de transport routier fiables en mettant l'accent sur la précision, la sécurité des marchandises et la gestion de flotte dans toute l'Europe.",
+            "CENTRAL_BOOKING": "Réservation Centrale",
+            "DISPATCH_247": "Assistance 24/7",
+            "EU_COVERAGE": "Couverture 100% UE",
+            "GREEN_FLEET": "Flotte Écologique",
+            "ADR": "Marchandises Dangereuses (ADR)",
+            "JIT_JIS": "Livraison Juste-à-Temps"
+          },
+          "SERVICES_TITLE": "Nos Services Logistiques",
+          "SERVICES": [
+            {
+              "TITLE": "Transport Routier International",
+              "DESC": "Transports FTL et LTL entièrement agréés (plus de 3,5 t) dans toute l'Union européenne avec garantie de livraison.",
+              "ICON": "globe"
+            },
+            {
+              "TITLE": "Transport National",
+              "DESC": "Distribution rapide de marchandises en République tchèque et en Slovaquie, des palettes aux camions complets.",
+              "ICON": "map-pin"
+            },
+            {
+              "TITLE": "Livraisons Express (JIT/JIS)",
+              "DESC": "Livraisons urgentes (Just-in-Time) idéales pour l'industrie automobile où chaque minute compte.",
+              "ICON": "clock"
+            },
+            {
+              "TITLE": "Transit UK / Recrutement Chauffeurs",
+              "DESC": "Nous recrutons des chauffeurs C+E expérimentés dans le transit vers le Royaume-Uni, procédures douanières incluses.",
+              "ICON": "user-check"
+            }
+          ],
+          "UI": {
+            "REGISTRY_TITLE": "Identité & Données du Registre",
+            "LBL_LEGAL": "Identification Légale de l'Entité",
+            "LBL_PARTNERS": "Partenaires Logistiques Stratégiques",
+            "LBL_NEWS": "Statistiques des Transports (Eurostat)",
+            "NETWORK_TITLE": "Réseau d'Expédition Contractuel",
+            "REG_ADDRESS": "Siège Social",
+            "OFFICIAL_VERIF": "Vérification des Registres Officiels",
+            "ARES_CHECK": "Vérification au Registre ARES",
+            "JUSTICE_CHECK": "Registre Public (Justice.cz)",
+            "BANK_DETAILS": "Détails de Facturation et Bancaires",
+            "DIGITAL_CONTACTS": "Contacts Numériques",
+            "DISPATCH_NOTE": "Le service client et dispatch est disponible 24/7.",
+            "COURT": "Numéro de dossier : Tribunal municipal de Prague, section C, encart 418490",
+            "NEWS_EMPTY": "Aucune actualité logistique localisée trouvée.",
+            "NEWS_OFFLINE": "Le flux d'actualités est temporairement hors ligne.",
+            "FOOTER_LICENCE": "Transporteur Logistique Européen Agréé",
+            "FOOTER_REG": "N° d'enregistrement : 23025379 / TVA : CZ23025379 / EORI : GB047686870000"
+          }
+        }
+      }
+    }
+    </script>
+
+    <!-- CORE APPLICATION ENGINE SCRIPT -->
+    <script>
+        const Engine = {
+            state: 'cs',
+            vantaInstance: null,
+            graph: null,
+
+            init: function() {
+                this.graph = JSON.parse(document.getElementById('semantic-graph').textContent);
+
+                const langBtn = document.getElementById('lang-btn');
+                const langMenu = document.getElementById('lang-menu');
+                
+                langBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    langMenu.classList.toggle('hidden');
+                    langBtn.setAttribute('aria-expanded', !langMenu.classList.contains('hidden'));
+                });
+
+                document.addEventListener('click', () => {
+                    langMenu.classList.add('hidden');
+                    langBtn.setAttribute('aria-expanded', 'false');
+                });
+
+                const themeToggle = document.getElementById('theme-toggle');
+                themeToggle.addEventListener('click', () => {
+                    document.documentElement.classList.toggle('dark');
+                    this.updateThemeDependentEffects();
+                });
+
+                if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.documentElement.classList.add('dark');
+                }
+
+                this.initVanta();
+                this.render();
+            },
+
+            initVanta: function() {
+                const isDark = document.documentElement.classList.contains('dark');
+                const bgColor = isDark ? 0x090d16 : 0xf8fafc;
+                const lineColor = isDark ? 0x1e293b : 0xe2e8f0;
+                const accentColor = 0xD90416;
+
+                if (this.vantaInstance) {
+                    this.vantaInstance.setOptions({
+                        backgroundColor: bgColor,
+                        color: lineColor,
+                        color2: accentColor
+                    });
+                    return;
+                }
+
+                if (window.VANTA && window.VANTA.GLOBE) {
+                    try {
+                        this.vantaInstance = VANTA.GLOBE({
+                            el: "#vanta-bg",
+                            mouseControls: true,
+                            touchControls: true,
+                            gyroControls: false,
+                            minHeight: 200.00,
+                            minWidth: 200.00,
+                            scale: 1.00,
+                            scaleMobile: 0.8,
+                            color: lineColor,
+                            color2: accentColor,
+                            backgroundColor: bgColor,
+                            size: 0.9,
+                            points: 9.00,
+                            maxDistance: 22.00,
+                            spacing: 18.00
+                        });
+                    } catch (err) {
+                        console.warn("Failed to initialize Vanta 3D context safely:", err);
+                    }
+                }
+            },
+
+            updateThemeDependentEffects: function() {
+                this.initVanta();
+            },
+
+            setLanguage: function(langKey) {
+                if (this.state === langKey) return;
+                this.state = langKey;
+
+                const main = document.getElementById('main-mount');
+                main.style.opacity = 0;
+                main.style.transform = 'translateY(12px)';
+
+                setTimeout(() => {
+                    this.render();
+                    main.style.opacity = 1;
+                    main.style.transform = 'translateY(0px)';
+                }, 250);
+            },
+
+            fetchNews: function() {
+                const container = document.getElementById('news-container');
+                if (!container) return;
+                
+                const uiLang = this.graph.LANGUAGES[this.state].UI;
+
+                // Simple loading skeleton layout
+                container.innerHTML = `
+                    <div class="animate-pulse space-y-4">
+                        <div class="h-14 bg-slate-200/50 dark:bg-slate-800/50 rounded-xl"></div>
+                        <div class="h-14 bg-slate-200/50 dark:bg-slate-800/50 rounded-xl"></div>
+                        <div class="h-14 bg-slate-200/50 dark:bg-slate-800/50 rounded-xl"></div>
+                    </div>`;
+
+                // Hardcoded Atom XML feed provided by the user
+                const staticAtomFeedXML = `<?xml version="1.0" encoding="UTF-8"?>
+                <feed xmlns="http://www.w3.org/2005/Atom">
+                  <link href="https://ec.europa.eu/eurostat/en/search?p_p_id=estatsearchportlet_WAR_estatsearchportlet&amp;p_p_lifecycle=2&amp;p_p_state=maximized&amp;p_p_mode=view&amp;p_p_resource_id=atom&amp;_estatsearchportlet_WAR_estatsearchportlet_theme=PER_TRANSP&amp;_estatsearchportlet_WAR_estatsearchportlet_collection=CAT_PREREL" rel="self" type="application/atom+xml" />
+                  <title>Eurostat - Custom RSS Feed</title>
+                  <link rel="alternate" href="https://ec.europa.eu/eurostat" />
+                  <link rel="related" href="https://ec.europa.eu/eurostat/web/rss/about-rss" />
+                  <subtitle>This feed has been created based on your search query. For more information, please consult the related help page.</subtitle>
+                  <id>https://ec.europa.eu/eurostat/en/search?p_p_id=estatsearchportlet_WAR_estatsearchportlet&amp;p_p_lifecycle=2&amp;p_p_state=maximized&amp;p_p_mode=view&amp;p_p_resource_id=atom&amp;_estatsearchportlet_WAR_estatsearchportlet_theme=PER_TRANSP&amp;_estatsearchportlet_WAR_estatsearchportlet_collection=CAT_PREREL</id>
+                  <updated>2019-12-06T10:00:00Z</updated>
+                  <entry>
+                    <title>Record number of air passengers carried at more than 1.1 billion in 2018</title>
+                    <link rel="alternate" href="https://ec.europa.eu/eurostat/product?code=7-06122019-ap" />
+                    <author>
+                      <name>Eurostat</name>
+                      <uri>http://ec.europa.eu/eurostat</uri>
+                    </author>
+                    <id>https://ec.europa.eu/eurostat/product?code=7-06122019-ap</id>
+                    <updated>2019-12-06T10:00:00Z</updated>
+                    <published>2019-12-06T10:00:00Z</published>
+                    <summary type="html">In 2018, 1.1 billion passengers travelled by air in the European Union (EU), up by 6% compared with 2017 and by 43% compared with 2010. Over this period, air passenger transport has steadily risen in the EU.</summary>
+                  </entry>
+                  <entry>
+                    <title>Record number of air passengers carried at more than 1 billion in 2017</title>
+                    <link rel="alternate" href="https://ec.europa.eu/eurostat/product?code=7-06122018-ap" />
+                    <author>
+                      <name>Eurostat</name>
+                      <uri>http://ec.europa.eu/eurostat</uri>
+                    </author>
+                    <id>https://ec.europa.eu/eurostat/product?code=7-06122018-ap</id>
+                    <updated>2018-12-06T10:00:00Z</updated>
+                    <published>2018-12-06T10:00:00Z</published>
+                    <summary type="html">In 2017, 1.043 billion passengers travelled by air in the European Union (EU), up by 7% compared with 2016 and by 39% compared with 2009. Over this period, air passenger transport has steadily risen in the EU.</summary>
+                  </entry>
+                  <entry>
+                    <title>Record number of air passengers carried at almost 1 billion in 2016</title>
+                    <link rel="alternate" href="https://ec.europa.eu/eurostat/product?code=7-11102017-bp" />
+                    <author>
+                      <name>Eurostat</name>
+                      <uri>http://ec.europa.eu/eurostat</uri>
+                    </author>
+                    <id>https://ec.europa.eu/eurostat/product?code=7-11102017-bp</id>
+                    <updated>2017-10-11T09:00:00Z</updated>
+                    <published>2017-10-11T09:00:00Z</published>
+                    <summary type="html">In 2016, 972.7 million passengers travelled by air in the European Union (EU), up by 5.9% compared with 2015 and by 29.1% compared with 2009. Over this period, air passenger transport has steadily risen in the EU.</summary>
+                  </entry>
+                  <entry>
+                    <title>Slightly over 26 000 victims of road accidents in the EU in 2015</title>
+                    <link rel="alternate" href="https://ec.europa.eu/eurostat/product?code=7-18112016-bp" />
+                    <author>
+                      <name>Eurostat</name>
+                      <uri>http://ec.europa.eu/eurostat</uri>
+                    </author>
+                    <id>https://ec.europa.eu/eurostat/product?code=7-18112016-bp</id>
+                    <updated>2016-11-18T10:00:00Z</updated>
+                    <published>2016-11-18T10:00:00Z</published>
+                    <summary type="html">Last year, 26 100 people died in road accidents in the European Union (EU). While this represented a small increase compared with 2014 (+0.5%), the trend over the last 20 years has been a fall in the number of road traffic victims in the EU. Compared with 1995, the number of road fatalities has b...</summary>
+                  </entry>
+                  <entry>
+                    <title>More than 900 million air passengers in 2015</title>
+                    <link rel="alternate" href="https://ec.europa.eu/eurostat/product?code=7-10102016-ap" />
+                    <author>
+                      <name>Eurostat</name>
+                      <uri>http://ec.europa.eu/eurostat</uri>
+                    </author>
+                    <id>https://ec.europa.eu/eurostat/product?code=7-10102016-ap</id>
+                    <updated>2016-10-10T09:00:00Z</updated>
+                    <published>2016-10-10T09:00:00Z</published>
+                    <summary type="html">In 2015, 918.3 million passengers travelled by air in the European Union (EU), up by 4.7% compared with 2014 and by 22.0% compared with 2009. Over this period, air passenger transport has steadily risen in the EU.</summary>
+                  </entry>
+                </feed>`;
+
+                try {
+                    // DOMParser pro překlad z XML do přístupného objektu
+                    const parser = new DOMParser();
+                    const xmlDoc = parser.parseFromString(staticAtomFeedXML, "text/xml");
+                    
+                    // Extraktace všech tagů <entry> (omezení na prvních 5)
+                    const entries = Array.from(xmlDoc.querySelectorAll('entry')).slice(0, 5);
+
+                    if (entries.length > 0) {
+                        const newsHTML = entries.map(entry => {
+                            const title = entry.querySelector('title')?.textContent || 'No title';
+                            const link = entry.querySelector('link[rel="alternate"]')?.getAttribute('href') || '#';
+                            // Atom feeds typically use 'published' or 'updated' elements for timestamps
+                            const pubDate = entry.querySelector('published')?.textContent || entry.querySelector('updated')?.textContent;
+                            
+                            return `
+                                <a href="${link}" target="_blank" rel="noopener noreferrer" class="block border-b border-slate-200/60 dark:border-slate-800/60 pb-3 mb-3 last:border-0 last:mb-0 last:pb-0 hover:text-brand-red transition-all group">
+                                    <div class="text-[10px] text-brand-red font-black uppercase mb-1 flex justify-between items-center">
+                                        <span>${pubDate ? new Date(pubDate).toLocaleDateString() : 'N/A'}</span>
+                                        <i data-lucide="arrow-up-right" class="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                                    </div>
+                                    <h4 class="text-xs font-bold leading-normal text-slate-800 dark:text-slate-200 group-hover:text-brand-red transition-colors line-clamp-2">
+                                        ${title}
+                                    </h4>
+                                </a>
+                            `;
+                        }).join('');
+                        
+                        // SetTimeout simuluje krátkou dobu načítání pro vizuální plynulost aplikace
+                        setTimeout(() => {
+                            container.innerHTML = newsHTML;
+                            lucide.createIcons();
+                        }, 400);
+
+                    } else {
+                        container.innerHTML = `<p class="text-xs opacity-50 text-center py-6">${uiLang.NEWS_EMPTY}</p>`;
+                    }
+                } catch (e) {
+                    console.error("XML Parsing Error: ", e);
+                    container.innerHTML = `<p class="text-xs opacity-50 text-center py-6">${uiLang.NEWS_OFFLINE}</p>`;
+                }
+            },
+
+            render: function() {
+                const langData = this.graph.LANGUAGES[this.state];
+                const org = this.graph.ORG;
+                const main = document.getElementById('main-mount');
+
+                // Dynamic SEO and Meta updates
+                document.title = langData.SEO.TITLE;
+                document.getElementById('meta-desc').setAttribute('content', langData.SEO.DESC);
+                document.getElementById('og-title').setAttribute('content', langData.SEO.TITLE);
+                document.getElementById('og-desc').setAttribute('content', langData.SEO.DESC);
+                document.documentElement.lang = this.state;
+                
+                document.getElementById('current-lang-lbl').innerText = langData.LABEL;
+
+                main.innerHTML = '';
+
+                // 1. HERO COMPONENT RENDER
+                main.insertAdjacentHTML('beforeend', this.compile('tpl-hero', {
+                    BADGE: langData.BADGE,
+                    H1: langData.HERO.H1,
+                    P: langData.HERO.P,
+                    CENTRAL_BOOKING: langData.HERO.CENTRAL_BOOKING,
+                    DISPATCH_247: langData.HERO.DISPATCH_247,
+                    EU_COVERAGE: langData.HERO.EU_COVERAGE,
+                    GREEN_FLEET: langData.HERO.GREEN_FLEET,
+                    ADR: langData.HERO.ADR,
+                    JIT_JIS: langData.HERO.JIT_JIS
+                }));
+
+                // 2. SERVICES COMPONENT RENDER
+                main.insertAdjacentHTML('beforeend', this.compile('tpl-services', {
+                    SERVICES_TITLE: langData.SERVICES_TITLE
+                }));
+                const svcGrid = document.getElementById('services-grid');
+                langData.SERVICES.forEach(svc => {
+                    svcGrid.insertAdjacentHTML('beforeend', `
+                        <div class="glass-panel p-8 rounded-2xl hover:-translate-y-2 transition-all duration-300 group flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 bg-brand-blue/10 dark:bg-slate-800/80 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-red group-hover:text-white transition-all border border-brand-blue/10 dark:border-slate-700 text-brand-blue dark:text-blue-400">
+                                    <i data-lucide="${svc.ICON}" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-lg font-black uppercase tracking-tight mb-2 text-slate-900 dark:text-white">${svc.TITLE}</h3>
+                                <p class="text-xs font-semibold opacity-70 leading-relaxed text-slate-700 dark:text-slate-300">${svc.DESC}</p>
+                            </div>
+                        </div>
+                    `);
+                });
+
+                // 3. STRATEGIC PARTNERS COMPONENT RENDER
+                main.insertAdjacentHTML('beforeend', this.compile('tpl-partners', {
+                    LBL_PARTNERS: langData.UI.LBL_PARTNERS,
+                    NETWORK_TITLE: langData.UI.NETWORK_TITLE
+                }));
+                const partnersList = document.getElementById('partners-list-mount');
+                org.PARTNERS.forEach(partner => {
+                    partnersList.insertAdjacentHTML('beforeend', `
+                        <span class="px-4 py-2 bg-slate-100/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-black uppercase tracking-widest text-slate-800 dark:text-slate-200 shadow-sm hover:scale-105 transition-transform duration-200">
+                            ${partner}
+                        </span>
+                    `);
+                });
+
+                // 4. BUSINESS REGISTRY & NEWS COMPONENT RENDER
+                main.insertAdjacentHTML('beforeend', this.compile('tpl-registry', {
+                    REGISTRY_TITLE: langData.UI.REGISTRY_TITLE,
+                    LBL_LEGAL: langData.UI.LBL_LEGAL,
+                    LBL_NEWS: langData.UI.LBL_NEWS,
+                    LEGAL_NAME: org.LEGAL,
+                    ICO: org.ICO,
+                    VAT: org.VAT,
+                    EORI: org.EORI,
+                    ADDRESS: org.ADDRESS,
+                    REG_ADDRESS: langData.UI.REG_ADDRESS,
+                    COURT: langData.UI.COURT,
+                    OFFICIAL_VERIF: langData.UI.OFFICIAL_VERIF,
+                    ARES_CHECK: langData.UI.ARES_CHECK,
+                    JUSTICE_CHECK: langData.UI.JUSTICE_CHECK,
+                    BANK_DETAILS: langData.UI.BANK_DETAILS,
+                    DIGITAL_CONTACTS: langData.UI.DIGITAL_CONTACTS,
+                    DISPATCH_NOTE: langData.UI.DISPATCH_NOTE
+                }));
+
+                // Update Footer Static Translations dynamically
+                document.getElementById('footer-licence').innerText = langData.UI.FOOTER_LICENCE;
+                document.getElementById('footer-reg').innerText = langData.UI.FOOTER_REG;
+
+                this.fetchNews();
+                lucide.createIcons();
+            },
+
+            compile: function(tplId, data) {
+                let html = document.getElementById(tplId).innerHTML;
+                Object.keys(data).forEach(key => {
+                    html = html.split(`{{${key}}}`).join(data[key] || '');
+                });
+                return html;
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            Engine.init();
+            setTimeout(() => {
+                document.getElementById('main-mount').style.opacity = 1;
+            }, 150);
+        });
+    </script>
+</body>
+</html>
